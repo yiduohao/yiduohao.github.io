@@ -2,77 +2,124 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="description" content="SceneSonata.">
+  <meta name="description" content="SceneSonata: 360° panoramic video with spatial audio.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SceneSonata</title>
+  <meta property="og:title" content="SceneSonata">
+  <meta property="og:description" content="360° panoramic video with spatial audio.">
+  <meta property="og:image" content="/scenesonata/img/teaser.webp">
 
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap"></noscript>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="/assets/css/academicons.min.css">
 
   <style>
+    :root {
+      --bg: #fafaf7;
+      --ink: #1d1d1b;
+      --muted: #66645f;
+      --rule: #e3dfd6;
+      --serif: 'EB Garamond', Georgia, 'Times New Roman', serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
     body {
-      font-family: 'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 16.5px/1.65 var(--sans);
     }
+    a { color: var(--ink); text-decoration: none; }
+    img { display: block; max-width: 100%; height: auto; }
 
-    .publication-title,
-    .publication-authors {
-      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+
+    header { text-align: center; }
+    header.wrap { padding-top: 56px; padding-bottom: 40px; }
+    h1 {
+      font: 600 clamp(52px, 9vw, 86px)/1 var(--serif);
+      letter-spacing: -0.01em;
+      margin: 0;
     }
+    .byline { margin-top: 24px; font-size: 16px; }
+    .byline a { border-bottom: 1px solid var(--rule); white-space: nowrap; }
+    .byline a:hover { border-color: var(--ink); }
+    .affil { color: var(--muted); font-size: 15px; margin-top: 2px; }
+    .button {
+      display: inline-flex; align-items: center; gap: 9px;
+      margin-top: 26px; padding: 10px 22px;
+      background: var(--ink); color: #fff;
+      border-radius: 999px; font-size: 15px; font-weight: 500;
+    }
+    .button:hover { background: #3a3a37; }
 
-    .link-block a {
-      margin-top: 5px;
-      margin-bottom: 5px;
+    .teaser img { width: 100%; max-width: 900px; margin: 0 auto; border-radius: 6px; }
+
+    section.wrap { padding-top: 80px; }
+    h2 {
+      font: 600 38px/1.15 var(--serif);
+      margin: 0 0 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
+    }
+    h3 { font: 600 25px/1.25 var(--serif); margin: 0 0 12px; }
+    .result-fig + .result-fig { margin-top: 40px; }
+    .result-fig img { width: 100%; }
+
+    footer { margin-top: 88px; padding: 32px 0 44px; border-top: 1px solid var(--rule); font-size: 13.5px; color: var(--muted); }
+    footer p { margin: 0; }
+    footer a { color: var(--muted); text-decoration: underline; }
+
+    @media (max-width: 860px) {
+      .result-fig { overflow-x: auto; }
+      .result-fig img { min-width: 720px; }
+    }
+    @media (max-width: 520px) {
+      header.wrap { padding-top: 40px; padding-bottom: 32px; }
+      .wrap { padding: 0 18px; }
+      h2 { font-size: 32px; }
+      h3 { font-size: 22px; }
+      section.wrap { padding-top: 60px; }
     }
   </style>
 </head>
 <body>
 
-<section class="hero">
-  <div class="hero-body">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered">
-        <div class="column has-text-centered">
-          <h1 class="title is-1 publication-title">SceneSonata</h1>
+<header class="wrap">
+  <h1>SceneSonata</h1>
+  <div class="byline">
+    <a href="/">Yiduo Hao</a>,
+    <a href="https://zitonglan.github.io/">Zitong Lan</a>,
+    <a href="https://www.cis.upenn.edu/~mingminz/">Mingmin Zhao</a>
+  </div>
+  <div class="affil">University of Pennsylvania</div>
+  <a class="button" href="https://huggingface.co/spaces/Scherzando/SceneSonata_Public_Demo" target="_blank" rel="noopener">
+    <i class="fa-solid fa-headphones"></i><span>Interactive Demo</span>
+  </a>
+</header>
 
-          <div class="column has-text-centered">
-            <div class="publication-links">
-              <!-- Demo Link. -->
-              <span class="link-block">
-                <a href="https://huggingface.co/spaces/Scherzando/SceneSonata_Public_Demo"
-                   target="_blank" rel="noopener"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fa-solid fa-play"></i>
-                  </span>
-                  <span>Demo</span>
-                </a>
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+<div class="wrap teaser">
+  <img src="img/teaser.webp" width="1967" height="1000" alt="A generated 360° plaza with a tram, a violinist and a luggage cart, each labelled with its sound, and three views facing different directions.">
+</div>
+
+<section class="wrap" id="results">
+  <h2>Results</h2>
+  <div class="result-fig">
+    <h3>Directional Audio Energy</h3>
+    <img src="img/energy.webp" width="2400" height="641" loading="lazy" alt="Directional audio energy maps for SceneSonata, OmniAudio, SEE-2-SOUND, SonoWorld and ViSAGe over three scenes, next to the labelled sound sources.">
+  </div>
+  <div class="result-fig">
+    <h3>Panoramic Video Comparison</h3>
+    <img src="img/video.webp" width="2400" height="776" loading="lazy" alt="Middle frames from SceneSonata, 360DVD, PanoWan, SphereDiff and SpheRoPE for three prompts.">
   </div>
 </section>
 
-<footer class="footer">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-8">
-        <div class="content">
-          <p>
-            This website is licensed under a <a rel="license"
-                                                href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
-            Commons Attribution-ShareAlike 4.0 International License</a>.
-          </p>
-          <p>
-            Website source code based on the <a
-              href="https://nerfies.github.io/">Nerfies</a> project page.
-          </p>
-        </div>
-      </div>
-    </div>
+<footer>
+  <div class="wrap">
+    <p>This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
   </div>
 </footer>
 

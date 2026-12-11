@@ -2,9 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="description" content="Acoustic Inverse Rendering for Room Reconstruction (NeurIPS 2026).">
+  <meta name="description" content="AIR recovers a 360° depth panorama and surface reflectance of a room from a single room impulse response. NeurIPS 2026.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Acoustic Inverse Rendering for Room Reconstruction</title>
+  <meta property="og:title" content="Acoustic Inverse Rendering for Room Reconstruction">
+  <meta property="og:description" content="Recovering 360° room geometry and reflectance from a single room impulse response. NeurIPS 2026.">
+  <meta property="og:image" content="/AIR/img/method.webp">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css?family=Google+Sans:400,500,700|Noto+Sans:400,400i,700&display=swap">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans:400,500,700|Noto+Sans:400,400i,700&display=swap"></noscript>
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -16,18 +24,129 @@
     }
 
     .publication-title,
-    .publication-authors {
+    .publication-authors,
+    .title,
+    .subtitle {
       font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     }
 
-    .link-block a {
-      margin-top: 5px;
-      margin-bottom: 5px;
+    .publication-title { margin-bottom: 1.25rem !important; }
+
+    .publication-authors a { color: hsl(204, 86%, 53%) !important; }
+    .publication-authors a:hover { text-decoration: underline; }
+
+    .author-block { display: inline-block; margin: 0 0.3rem; }
+
+    /* keep all seven authors on one line where the screen is wide enough */
+    @media screen and (min-width: 1024px) {
+      .author-list { white-space: nowrap; font-size: 1.15rem !important; }
+      .author-list .author-block { margin: 0 0.2rem; }
+    }
+
+    .core-note { color: #6b6b6b; margin-top: 0.15rem; }
+
+    .publication-venue { color: #555; font-weight: 500; margin-top: 0.5rem; }
+
+    .link-block a { margin-top: 5px; margin-bottom: 5px; }
+
+    figure.fig { margin: 0; }
+
+    .fig-caption {
+      font-size: 0.95rem;
+      color: #6b6b6b;
+      margin-top: 0.9rem;
+      text-align: left;
+    }
+    .fig-caption b { color: #363636; }
+
+    .small-label {
+      display: block;
+      font-size: 0.8rem;
+      color: #6b6b6b;
+      margin-bottom: 0.25rem;
+    }
+
+    /* ---------- teaser pipeline ---------- */
+    .pipeline {
+      display: grid;
+      grid-template-columns: 0.85fr 36px 1fr 36px 1.45fr;
+      align-items: center;
+      gap: 0 6px;
+    }
+    .stage { text-align: center; }
+    .stage .small-label { margin-top: 0.75rem; margin-bottom: 0; text-wrap: balance; }
+    .stage .room { max-width: 230px; margin: 0 auto; display: block; }
+    .rir { display: grid; grid-template-columns: 18px 1fr; align-items: center; row-gap: 2px; }
+    .rir i { font-style: normal; font-size: 0.8rem; font-weight: 700; color: #6b6b6b; text-align: left; }
+    .rir img { width: 100%; display: block; }
+    .arrow { color: #b5b5b5; justify-self: center; }
+    .arrow svg { width: 30px; height: 12px; display: block; }
+    .depth-out img { width: 100%; display: block; }
+
+    .cbar { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 0.78rem; color: #6b6b6b; }
+    .cbar .bar { flex: 1; height: 7px; background: linear-gradient(90deg, #fcfdbf, #fecf92, #fe9f6d, #f7705c, #de4968, #b73779, #8c2981, #641a80, #3b0f70, #140e36, #000004); }
+    .cbar .bar.jet { background: linear-gradient(90deg, #00007f, #0000ff, #007fff, #00ffff, #7fff7f, #ffff00, #ff7f00, #ff0000, #7f0000); }
+
+    /* ---------- method ---------- */
+    .eq {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 1.2rem;
+      color: #363636;
+      background: #f5f5f5;
+      border-radius: 4px;
+      padding: 0.7rem 1rem;
+      margin: 0.25rem 0 1rem;
+      overflow-x: auto;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    /* ---------- qualitative grid ---------- */
+    .qual { display: grid; gap: 8px; }
+    .qrow { display: grid; grid-template-columns: 130px repeat(4, minmax(0, 1fr)); gap: 8px; align-items: center; }
+    .qrow.ours { background: #f0f4fa; margin: 0 -8px; padding: 8px; border-radius: 4px; }
+    .rowname { font-size: 0.88rem; font-weight: 700; color: #363636; line-height: 1.3; text-align: left; }
+    .rowname small { display: block; font-weight: 400; font-size: 0.78rem; color: #6b6b6b; }
+    .qual img { width: 100%; display: block; }
+
+    /* ---------- tables ---------- */
+    .results-table { width: 100%; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+    .results-table th { font-weight: 500; font-size: 0.82rem; color: #6b6b6b !important; }
+    .results-table td.num, .results-table th.num { text-align: right !important; white-space: nowrap; }
+    .results-table tr.ours td { background: #f0f4fa; font-weight: 700; color: #363636; }
+    .bar-cell { display: flex; align-items: center; gap: 10px; justify-content: flex-end; }
+    .bar-cell .b { height: 6px; background: #d5d9e0; border-radius: 1px; }
+    tr.ours .bar-cell .b { background: #3273dc; }
+    @media screen and (max-width: 1023px) { .bar-cell .b { display: none; } }
+    .table-note { font-size: 0.82rem; color: #6b6b6b; margin-top: 0.5rem; text-align: left; }
+
+    .mini { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .mini img, .stack img { width: 100%; display: block; border: 1px solid #eee; }
+    .stack { display: grid; gap: 10px; }
+
+    /* ---------- bibtex ---------- */
+    .bib { position: relative; }
+    .bib pre { font-size: 0.85rem; padding: 1.25rem 1.5rem; }
+    .bib .copy { position: absolute; top: 0.6rem; right: 0.6rem; }
+
+    @media screen and (max-width: 768px) {
+      .publication-title { font-size: 2rem !important; }
+      /* results grid: method name above its row, four rooms still side by side */
+      .qrow { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px 6px; }
+      .qrow .rowname { grid-column: 1 / -1; margin-top: 4px; }
+      .rowname small { display: inline; margin-left: 0.3rem; }
+      .qrow.ours { margin: 0 -6px; padding: 6px; }
+      .qual .cbar { gap: 3px; font-size: 0.68rem; }
+      .pipeline { grid-template-columns: 1fr; gap: 14px; }
+      .arrow svg { transform: rotate(90deg); }
+      .stage .room { max-width: 200px; }
+      .bib pre { padding-top: 3.2rem; font-size: 0.78rem; }
     }
   </style>
 </head>
 <body>
 
+<!-- ===== Title ===== -->
 <section class="hero">
   <div class="hero-body">
     <div class="container is-max-desktop">
@@ -35,36 +154,315 @@
         <div class="column has-text-centered">
           <h1 class="title is-1 publication-title">Acoustic Inverse Rendering for Room Reconstruction</h1>
 
-          <div class="is-size-5 publication-authors">
+          <div class="is-size-5 publication-authors author-list">
+            <span class="author-block"><a href="/">Yiduo Hao</a><sup>1†</sup>,</span>
+            <span class="author-block">Yiwei Tang<sup>1†</sup>,</span>
+            <span class="author-block">Jiayang Li<sup>1†</sup>,</span>
+            <span class="author-block"><a href="https://zitonglan.github.io/">Zitong Lan</a><sup>1†</sup>,</span>
+            <span class="author-block"><a href="https://haowenlai.github.io/">Haowen Lai</a><sup>1</sup>,</span>
+            <span class="author-block"><a href="https://croy.web.engr.illinois.edu/">Romit Roy Choudhury</a><sup>2</sup>,</span>
+            <span class="author-block"><a href="https://www.cis.upenn.edu/~mingminz/">Mingmin Zhao</a><sup>1</sup></span>
+          </div>
+
+          <div class="is-size-6 publication-authors" style="margin-top: 0.5rem;">
+            <span class="author-block"><sup>1</sup>University of Pennsylvania</span>
+            <span class="author-block"><sup>2</sup>University of Illinois Urbana-Champaign</span>
+          </div>
+          <div class="is-size-6 publication-authors core-note">
+            <span class="author-block"><sup>†</sup>Core contributors</span>
+          </div>
+
+          <div class="is-size-5 publication-authors publication-venue">
             <span>NeurIPS 2026</span>
           </div>
 
           <div class="column has-text-centered">
             <div class="publication-links">
-              <!-- arXiv Link. TODO: add URL -->
               <span class="link-block">
-                <a href="#"
+                <a href="/assets/pdf/26NIPS_AIR.pdf"
                    class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="ai ai-arxiv"></i>
-                  </span>
-                  <span>arXiv</span>
-                </a>
-              </span>
-              <!-- Code Link. TODO: add URL -->
-              <span class="link-block">
-                <a href="#"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fab fa-github"></i>
-                  </span>
-                  <span>Code</span>
+                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                  <span>Paper</span>
                 </a>
               </span>
             </div>
           </div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Teaser ===== -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <div class="pipeline">
+        <div class="stage">
+          <img class="room" src="img/room.webp" width="459" height="394" alt="A furnished room with a smart speaker emitting sound waves">
+          <span class="small-label">Speaker + co-located mic</span>
+        </div>
+        <div class="arrow" aria-hidden="true">
+          <svg viewBox="0 0 30 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 6h28M23 1l5 5-5 5"/></svg>
+        </div>
+        <div class="stage">
+          <div class="rir">
+            <i>W</i><img src="img/rir_W.png" width="900" height="157" alt="RIR channel W">
+            <i>Y</i><img src="img/rir_Y.png" width="900" height="157" alt="RIR channel Y">
+            <i>Z</i><img src="img/rir_Z.png" width="900" height="157" alt="RIR channel Z">
+            <i>X</i><img src="img/rir_X.png" width="900" height="157" alt="RIR channel X">
+          </div>
+          <span class="small-label">One RIR, 4 channels</span>
+        </div>
+        <div class="arrow" aria-hidden="true">
+          <svg viewBox="0 0 30 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 6h28M23 1l5 5-5 5"/></svg>
+        </div>
+        <div class="stage depth-out">
+          <img src="img/teaser_depth.webp" width="512" height="256" alt="Predicted 360 degree depth panorama of the room">
+          <div class="cbar"><span>near 1.6 m</span><span class="bar"></span><span>4.3 m far</span></div>
+          <span class="small-label">Predicted 360° depth</span>
+        </div>
+      </div>
+      <h2 class="subtitle has-text-centered" style="margin-top: 1.75rem;">
+        <b>AIR</b> recovers a room’s full 360° depth panorama, and the reflectance of its surfaces,
+        from a single room impulse response.
+      </h2>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Abstract ===== -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            A room impulse response (RIR) encodes how sound reflects, scatters, and decays inside a room, and
+            therefore carries information about what the room looks like and what it is made of. We formalize this
+            observation as Acoustic Inverse Rendering (AIR): recovering dense panoramic geometry, the depth image,
+            and acoustic reflectance of a scene directly from its RIR. The task is challenging as the RIR renders all
+            spatial propagation paths as a single temporal signal, and the resulting inverse mapping is severely
+            ambiguous. AIR closes this gap by projecting the RIR onto the equirectangular grid and conditioning a
+            diffusion model on the resulting directional features, yielding a distribution over plausible scenes
+            rather than a single point estimate. The same spherical beamforming applies to first-order Ambisonics
+            (FOA), binaural, and mono microphone setups. AIR produces coherent panoramic depth images from acoustic
+            input alone, outperforming prior baselines on this inverse problem.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Why hard ===== -->
+<section class="section" style="padding-top: 0;">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Why Is It Hard?</h2>
+        <div class="columns has-text-left">
+          <div class="column">
+            <h3 class="title is-5">Echoes are mixed in time.</h3>
+            <div class="content">
+              <p>An RIR records <em>when</em> each echo arrives, not <em>where</em> it came from. A depth panorama,
+                however, needs a distance for every direction.</p>
+            </div>
+          </div>
+          <div class="column">
+            <h3 class="title is-5">The problem is ill-posed.</h3>
+            <div class="content">
+              <p>Different layouts can produce near-identical reverberation, so a single best guess blurs them
+                together. We need a distribution over plausible rooms.</p>
+            </div>
+          </div>
+        </div>
+        <div class="content">
+          <p>Our answer: <b>spherical beamforming</b> recovers echo directions, and <b>conditional diffusion</b>
+            models the ambiguity.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Method ===== -->
+<section class="section" style="padding-top: 0;">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-3">Method</h2>
+        <figure class="fig">
+          <img src="img/method.webp" width="2000" height="521" alt="AIR pipeline: multi-channel RIRs are spherically beamformed into directional RIRs, encoded into RIR features, and used to condition a diffusion model that outputs depth, reflectance and their uncertainty">
+          <p class="fig-caption">
+            <b>Overview.</b> The multi-channel RIR is beamformed into one directional RIR per pixel of the
+            equirectangular (ERP) grid. A shared 1D temporal encoder turns each into an RIR feature, which conditions a
+            diffusion model. Sampling it several times gives depth and reflectance, and their variance gives uncertainty.
+          </p>
+        </figure>
+
+        <div class="columns has-text-left" style="margin-top: 1.5rem;">
+          <div class="column">
+            <h3 class="title is-5">Spherical Beamforming</h3>
+            <div class="eq"><i>r</i><sub><i>ij</i></sub>(<i>t</i>) = <b>a</b>(<i>θ</i><sub><i>j</i></sub>, <i>φ</i><sub><i>i</i></sub>)<sup>⊤</sup> diag(1, √3, √3, √3) <b>u</b>(<i>t</i>)</div>
+            <div class="content">
+              <p>Each pixel (<i>i</i>, <i>j</i>) of the depth panorama corresponds to a ray (<i>θ</i><sub><i>j</i></sub>,
+                <i>φ</i><sub><i>i</i></sub>). Steering the RIR <b>u</b>(<i>t</i>) toward that ray gives a directional RIR,
+                so time-of-arrival and direction share the depth map’s grid. A shared encoder <i>g</i><sub><i>ψ</i></sub>
+                embeds every ray into the feature map <i>S</i>(<b>u</b>).</p>
+            </div>
+          </div>
+          <div class="column">
+            <h3 class="title is-5">Conditional Diffusion</h3>
+            <div class="eq"><i>F̃</i><sub>mid</sub>[<i>i</i>, <i>j</i>] = <i>F</i><sub>mid</sub>[<i>i</i>, <i>j</i>] + <i>g</i><sub><i>ψ</i></sub>(<i>r</i><sub><i>ij</i></sub>(<i>t</i>))</div>
+            <div class="content">
+              <p>The encoded RIR features are added to the UNet bottleneck ray by ray. The diffusion model learns a
+                distribution over indoor layouts, which keeps predictions plausible, and the spread of its samples measures
+                uncertainty: <i>U</i> = Var[<i>x̂</i><sub>0</sub>], <i>x̂</i><sub>0</sub> ∼ <i>p</i><sub>Θ</sub>(<i>x</i><sub>0</sub> | <b>u</b>).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Results ===== -->
+<section class="section" style="padding-top: 0;">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-3">Results</h2>
+
+        <h3 class="title is-4">360° Depth from Sound</h3>
+        <div class="content has-text-justified">
+          <p>Depth panoramas predicted from a single RIR in four rooms, compared with EchoDiffusion and with a variant
+            of AIR that conditions through cross-attention instead of spherical beamforming.</p>
+        </div>
+
+        <figure class="fig">
+          <div>
+            <div class="qual">
+              <div class="qrow">
+                <div class="rowname">EchoDiffusion<small>prior work</small></div>
+                <img src="img/echodiffusion_1.webp" width="512" height="256" alt="EchoDiffusion, room 1">
+                <img src="img/echodiffusion_2.webp" width="512" height="256" alt="EchoDiffusion, room 2">
+                <img src="img/echodiffusion_3.webp" width="512" height="256" alt="EchoDiffusion, room 3">
+                <img src="img/echodiffusion_4.webp" width="512" height="256" alt="EchoDiffusion, room 4">
+              </div>
+              <div class="qrow">
+                <div class="rowname">AIR-CrossAttn<small>ours, no beamforming</small></div>
+                <img src="img/air_crossattn_1.webp" width="512" height="256" alt="AIR-CrossAttn, room 1">
+                <img src="img/air_crossattn_2.webp" width="512" height="256" alt="AIR-CrossAttn, room 2">
+                <img src="img/air_crossattn_3.webp" width="512" height="256" alt="AIR-CrossAttn, room 3">
+                <img src="img/air_crossattn_4.webp" width="512" height="256" alt="AIR-CrossAttn, room 4">
+              </div>
+              <div class="qrow ours">
+                <div class="rowname">AIR-SphereBF<small>ours, spherical beamforming</small></div>
+                <img src="img/air_spherebf_1.webp" width="512" height="256" alt="AIR-SphereBF, room 1">
+                <img src="img/air_spherebf_2.webp" width="512" height="256" alt="AIR-SphereBF, room 2">
+                <img src="img/air_spherebf_3.webp" width="512" height="256" alt="AIR-SphereBF, room 3">
+                <img src="img/air_spherebf_4.webp" width="512" height="256" alt="AIR-SphereBF, room 4">
+              </div>
+              <div class="qrow">
+                <div class="rowname">Ground truth<small>simulated</small></div>
+                <img src="img/ground_truth_1.webp" width="512" height="256" alt="Ground truth, room 1">
+                <img src="img/ground_truth_2.webp" width="512" height="256" alt="Ground truth, room 2">
+                <img src="img/ground_truth_3.webp" width="512" height="256" alt="Ground truth, room 3">
+                <img src="img/ground_truth_4.webp" width="512" height="256" alt="Ground truth, room 4">
+              </div>
+              <div class="qrow">
+                <div class="rowname" style="font-weight: 400; color: #6b6b6b;">depth (m)</div>
+                <div class="cbar"><span>1.4</span><span class="bar"></span><span>3.7</span></div>
+                <div class="cbar"><span>1.0</span><span class="bar"></span><span>3.6</span></div>
+                <div class="cbar"><span>0.3</span><span class="bar"></span><span>4.3</span></div>
+                <div class="cbar"><span>0.8</span><span class="bar"></span><span>3.0</span></div>
+              </div>
+            </div>
+          </div>
+        </figure>
+
+        <h3 class="title is-4" style="margin-top: 3rem;">Depth Accuracy</h3>
+        <div class="columns has-text-left">
+          <div class="column">
+            <table class="table results-table">
+              <thead>
+                <tr><th>Method</th><th class="num">RMSE (m) ↓</th><th class="num">δ &lt; 1.25 ↑</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Random depth*</td><td class="num"><div class="bar-cell"><span class="b" style="width:62px"></span>1.55</div></td><td class="num"><div class="bar-cell"><span class="b" style="width:21px"></span>0.26</div></td></tr>
+                <tr><td>Mean depth*</td><td class="num"><div class="bar-cell"><span class="b" style="width:44px"></span>1.10</div></td><td class="num"><div class="bar-cell"><span class="b" style="width:31px"></span>0.39</div></td></tr>
+                <tr><td>EchoDiffusion</td><td class="num"><div class="bar-cell"><span class="b" style="width:32px"></span>0.81</div></td><td class="num"><div class="bar-cell"><span class="b" style="width:43px"></span>0.54</div></td></tr>
+                <tr><td>AIR-CrossAttn</td><td class="num"><div class="bar-cell"><span class="b" style="width:24px"></span>0.61</div></td><td class="num"><div class="bar-cell"><span class="b" style="width:59px"></span>0.74</div></td></tr>
+                <tr class="ours"><td>AIR-SphereBF</td><td class="num"><div class="bar-cell"><span class="b" style="width:20px"></span>0.50</div></td><td class="num"><div class="bar-cell"><span class="b" style="width:66px"></span>0.82</div></td></tr>
+              </tbody>
+            </table>
+            <p class="table-note">*No audio: a random or the mean training panorama.</p>
+          </div>
+          <div class="column">
+            <table class="table results-table">
+              <thead>
+                <tr><th>Microphone</th><th class="num">RMSE (m) ↓</th><th class="num">δ &lt; 1.25 ↑</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Omni (1-ch)</td><td class="num"><div class="bar-cell"><span class="b" style="width:51px"></span>1.28</div></td><td class="num"><div class="bar-cell"><span class="b" style="width:28px"></span>0.35</div></td></tr>
+                <tr><td>Cardioid (1-ch)</td><td class="num"><div class="bar-cell"><span class="b" style="width:53px"></span>1.32</div></td><td class="num"><div class="bar-cell"><span class="b" style="width:26px"></span>0.33</div></td></tr>
+                <tr><td>Binaural (2-ch)</td><td class="num"><div class="bar-cell"><span class="b" style="width:41px"></span>1.03</div></td><td class="num"><div class="bar-cell"><span class="b" style="width:38px"></span>0.47</div></td></tr>
+                <tr class="ours"><td>FOA (4-ch)</td><td class="num"><div class="bar-cell"><span class="b" style="width:20px"></span>0.50</div></td><td class="num"><div class="bar-cell"><span class="b" style="width:66px"></span>0.82</div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="columns has-text-left" style="margin-top: 2rem;">
+          <div class="column">
+            <h3 class="title is-4">Surface Reflectance</h3>
+            <div class="content">
+              <p>AIR also predicts how strongly each surface reflects sound, in five octave bands from 250 Hz to 4 kHz.</p>
+            </div>
+            <div class="mini">
+              <div><span class="small-label">Predicted · 500 Hz</span><img src="img/refl_pred_500Hz.webp" width="512" height="253" alt="Predicted reflectance at 500 Hz"></div>
+              <div><span class="small-label">Ground truth · 500 Hz</span><img src="img/refl_gt_500Hz.webp" width="508" height="255" alt="Ground-truth reflectance at 500 Hz"></div>
+              <div><span class="small-label">Predicted · 2 kHz</span><img src="img/refl_pred_2kHz.webp" width="512" height="253" alt="Predicted reflectance at 2 kHz"></div>
+              <div><span class="small-label">Ground truth · 2 kHz</span><img src="img/refl_gt_2kHz.webp" width="512" height="253" alt="Ground-truth reflectance at 2 kHz"></div>
+            </div>
+          </div>
+          <div class="column">
+            <h3 class="title is-4">Uncertainty</h3>
+            <div class="content">
+              <p>Regions where diffusion samples disagree line up with regions of large depth error.</p>
+            </div>
+            <div class="stack">
+              <div><span class="small-label">Absolute depth error</span><img src="img/unc_error.webp" width="767" height="181" alt="Per-pixel absolute depth error"></div>
+              <div><span class="small-label">Predicted uncertainty</span><img src="img/unc_map.webp" width="767" height="181" alt="Per-pixel predicted uncertainty"></div>
+              <div class="cbar"><span>low</span><span class="bar jet"></span><span>high</span></div>
+            </div>
+          </div>
+        </div>
+
+        <p class="table-note" style="margin-top: 2rem;">
+          Data: simulated with AcoustiX (Z. Lan et al., NeurIPS 2024), 116 rooms and more than 10k RIR–depth pairs.
+          EchoDiffusion: W. Zhang et al., AAAI 2025.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BibTeX ===== -->
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <div class="bib">
+      <button type="button" class="button is-small copy" id="copy-bib">Copy</button>
+<pre><code id="bib-text">@inproceedings{hao2026air,
+  title     = {Acoustic Inverse Rendering for Room Reconstruction},
+  author    = {Hao, Yiduo and Tang, Yiwei and Li, Jiayang and Lan, Zitong and
+               Lai, Haowen and Roy Choudhury, Romit and Zhao, Mingmin},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2026}
+}</code></pre>
     </div>
   </div>
 </section>
@@ -89,5 +487,18 @@
   </div>
 </footer>
 
+<script>
+  document.getElementById('copy-bib').addEventListener('click', function () {
+    var btn = this;
+    var text = document.getElementById('bib-text').textContent;
+    var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); };
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(done);
+    } else {
+      var r = document.createRange(); r.selectNodeContents(document.getElementById('bib-text'));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); s.removeAllRanges(); done();
+    }
+  });
+</script>
 </body>
 </html>

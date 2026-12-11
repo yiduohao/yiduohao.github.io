@@ -2,9 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="description" content="Learning Acoustic Scene Decomposition.">
+  <meta name="description" content="ASCEND decomposes a single audio recording into the dry sound of each source and the room impulse response that carried it to the microphone.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Learning Acoustic Scene Decomposition</title>
+  <meta property="og:title" content="Learning Acoustic Scene Decomposition">
+  <meta property="og:description" content="Recovering each source's dry sound and room impulse response from a single multi-source recording.">
+  <meta property="og:image" content="/ascend/img/teaser.webp">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css?family=Google+Sans:400,500,700|Noto+Sans:400,400i,700&display=swap">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans:400,500,700|Noto+Sans:400,400i,700&display=swap"></noscript>
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -16,18 +24,84 @@
     }
 
     .publication-title,
-    .publication-authors {
+    .publication-authors,
+    .title,
+    .subtitle {
       font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     }
 
-    .link-block a {
-      margin-top: 5px;
-      margin-bottom: 5px;
+    .publication-title { margin-bottom: 1.25rem !important; }
+
+    .publication-authors a { color: hsl(204, 86%, 53%) !important; }
+    .publication-authors a:hover { text-decoration: underline; }
+
+    .author-block { display: inline-block; margin: 0 0.3rem; }
+
+    .publication-venue { color: #555; font-weight: 500; margin-top: 0.5rem; }
+
+    .link-block a { margin-top: 5px; margin-bottom: 5px; }
+
+    figure.fig { margin: 0; }
+    figure.fig > img { width: 100%; display: block; }
+
+    .fig-caption {
+      font-size: 0.95rem;
+      color: #6b6b6b;
+      margin-top: 0.9rem;
+      text-align: left;
+    }
+    .fig-caption b { color: #363636; }
+
+    .teaser-img { max-width: 100%; margin: 0 auto; }
+
+    /* ---------- method ---------- */
+    .eq {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 1.2rem;
+      color: #363636;
+      background: #f5f5f5;
+      border-radius: 4px;
+      padding: 0.7rem 1rem;
+      margin: 0.25rem 0 1rem;
+      overflow-x: auto;
+      white-space: nowrap;
+      text-align: center;
+    }
+    .eq.wide { max-width: 440px; margin: 0.25rem auto 1.25rem; }
+
+    /* ---------- qualitative grids ---------- */
+    .qual { display: grid; gap: 8px; }
+    .qrow { display: grid; grid-template-columns: 130px repeat(4, minmax(0, 1fr)); gap: 8px; align-items: center; }
+    .qrow.ours { background: #f0f4fa; margin: 0 -8px; padding: 8px; border-radius: 4px; }
+    .qrow.head { align-items: end; }
+    .qrow.head span { font-size: 0.8rem; color: #6b6b6b; text-align: center; }
+    .qrow.head span b { font-weight: 700; color: #363636; }
+    .rowname { font-size: 0.88rem; font-weight: 700; color: #363636; line-height: 1.3; text-align: left; }
+    .rowname small { display: block; font-weight: 400; font-size: 0.78rem; color: #6b6b6b; }
+    .qual img { width: 100%; display: block; }
+    .qual.rir img { border: 1px solid #e3e3e3; background: #fff; }
+
+    /* ---------- bibtex ---------- */
+    .bib { position: relative; }
+    .bib pre { font-size: 0.85rem; padding: 1.25rem 1.5rem; }
+    .bib .copy { position: absolute; top: 0.6rem; right: 0.6rem; }
+
+    @media screen and (max-width: 768px) {
+      .publication-title { font-size: 2rem !important; }
+      /* results grids: method name above its row, four panels still side by side */
+      .qrow { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px 6px; }
+      .qrow .rowname { grid-column: 1 / -1; margin-top: 4px; }
+      .qrow.head > :first-child { display: none; }
+      .qrow.head span { font-size: 0.68rem; }
+      .rowname small { display: inline; margin-left: 0.3rem; }
+      .qrow.ours { margin: 0 -6px; padding: 6px; }
+      .bib pre { padding-top: 3.2rem; font-size: 0.78rem; }
     }
   </style>
 </head>
 <body>
 
+<!-- ===== Title ===== -->
 <section class="hero">
   <div class="hero-body">
     <div class="container is-max-desktop">
@@ -35,15 +109,26 @@
         <div class="column has-text-centered">
           <h1 class="title is-1 publication-title">Learning Acoustic Scene Decomposition</h1>
 
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><a href="/">Yiduo Hao</a>,</span>
+            <span class="author-block"><a href="https://zitonglan.github.io/">Zitong Lan</a>,</span>
+            <span class="author-block"><a href="https://www.cis.upenn.edu/~mingminz/">Mingmin Zhao</a></span>
+          </div>
+
+          <div class="is-size-6 publication-authors" style="margin-top: 0.5rem;">
+            <span class="author-block">University of Pennsylvania</span>
+          </div>
+
+          <div class="is-size-5 publication-authors publication-venue">
+            <span>arXiv 2026</span>
+          </div>
+
           <div class="column has-text-centered">
             <div class="publication-links">
-              <!-- arXiv Link. TODO: add URL -->
               <span class="link-block">
-                <a href="#"
+                <a href="https://arxiv.org/pdf/2612.17263"
                    class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="ai ai-arxiv"></i>
-                  </span>
+                  <span class="icon"><i class="ai ai-arxiv"></i></span>
                   <span>arXiv</span>
                 </a>
               </span>
@@ -51,6 +136,231 @@
           </div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Teaser ===== -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <figure class="fig teaser-img">
+        <img src="img/teaser.webp" width="2448" height="700" alt="A mixture y goes into a conditional diffusion or flow model, which recovers two sources, the ambient sound and each source's room impulse response; re-rendering them gives y-hat, and consistency-guided sampling makes y-hat match y">
+      </figure>
+      <h2 class="subtitle has-text-centered" style="margin-top: 1.75rem;">
+        <b>ASCEND</b> splits one recording into the dry sound of each source, the room impulse response
+        that carried it to the microphone, and the background noise.
+      </h2>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Abstract ===== -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            We study the problem of decomposing a single audio recording into the latent factors that produced it:
+            the dry audio of each source and the room impulse response (RIR) through which it reaches the listener.
+            Existing methods tackle pieces of this problem in isolation, focusing on RIR estimation, audio source
+            separation, or dereverberation, typically under single-source assumptions. We instead pose it as a single
+            inverse problem and present ASCEND, a diffusion-based framework that recovers all components jointly.
+            Our key idea is that a correct decomposition, when re-rendered through the known acoustic forward model,
+            must reproduce the input mixture. We turn this into an inference-time signal via consistency-guided
+            sampling for both diffusion and flow matching: at every sampling step, we re-render the current
+            estimates, measure the mismatch with the input, and use its gradient to guide sampling. We use a
+            transformer model with attention that operates both within and across audio source streams. On
+            large-scale simulated benchmarks, ASCEND outperforms task-specific baselines on RIR estimation and
+            dry-source extraction, with gains that transfer zero-shot to real-world recordings.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Why hard ===== -->
+<section class="section" style="padding-top: 0;">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Why Is It Hard?</h2>
+        <div class="eq wide"><i>y</i>(<i>t</i>) = Σ<sub><i>n</i></sub> (<i>r</i><sub><i>n</i></sub> ∗ <i>d</i><sub><i>n</i></sub>)(<i>t</i>) + <i>a</i>(<i>t</i>)</div>
+        <div class="content has-text-justified">
+          <p>A microphone hears the sum of every source <i>d</i><sub><i>n</i></sub>, each convolved with its own
+            RIR <i>r</i><sub><i>n</i></sub>, plus ambient sound <i>a</i>. Many decompositions explain the same
+            mixture equally well. Prior work splits the problem into separation, dereverberation and RIR estimation,
+            usually for one source at a time, and chaining them passes each stage’s errors to the next.</p>
+        </div>
+        <div class="content">
+          <p>Our answer: a <b>conditional diffusion prior</b> proposes decompositions, and
+            <b>consistency-guided sampling</b> checks every proposal against the recording.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Method ===== -->
+<section class="section" style="padding-top: 0;">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-3">Method</h2>
+        <figure class="fig">
+          <img src="img/method.webp" width="2000" height="676" alt="ASCEND pipeline: the observation is encoded into mixture latents, a diffusion transformer denoises one latent per source, decoders output RIRs, clean sounds and ambient, and their re-rendered mixture provides a consistency guidance gradient">
+          <p class="fig-caption">
+            <b>Overview.</b> (a) The recording is encoded into latents, and a diffusion transformer denoises one
+            latent slot per source. Decoders turn each slot into a dry sound and its RIR. Convolving and summing
+            them re-renders the mixture, and its mismatch with the input steers sampling. (b) Inside the transformer,
+            global attention spans all sources and local attention stays within one source.
+          </p>
+        </figure>
+
+        <div class="columns is-centered has-text-left" style="margin-top: 1.5rem;">
+          <div class="column is-four-fifths">
+            <h3 class="title is-5">Consistency-Guided Sampling</h3>
+            <div class="eq" style="max-width: 520px; margin-left: auto; margin-right: auto;"><i>ŷ</i><sub><i>t</i></sub> = Σ<sub><i>n</i></sub> <i>r̂</i><sub><i>n</i></sub> ∗ <i>d̂</i><sub><i>n</i></sub> + <i>â</i>, &nbsp; <i>g</i><sub><i>t</i></sub> = ∇<sub><i>z</i><sub><i>t</i></sub></sub> ℒ(<i>y</i>, <i>ŷ</i><sub><i>t</i></sub>)</div>
+            <div class="content">
+              <p>At every sampling step, the model’s current clean estimate is decoded by the VAE and passed through
+                the forward model, which is just convolution and summation. We compare the re-rendered mixture with
+                the input using a time-domain squared error and a multi-resolution STFT loss, and mix their gradients:
+                <i>g</i><sub><i>t</i></sub> = (1 − <i>w</i>) ∇ℒ<sub>time</sub> + <i>w</i> ∇ℒ<sub>freq</sub>, taken with
+                respect to the noisy latent <i>z</i><sub><i>t</i></sub>. Subtracting <i>λ</i> <i>g</i><sub><i>t</i></sub>
+                nudges sampling toward decompositions that reproduce the recording. This only changes the sampler, so
+                the trained model stays the same.</p>
+            </div>
+            <div class="columns">
+              <div class="column">
+                <h4 class="title is-6">With diffusion</h4>
+                <div class="eq"><i>z</i><sub><i>t</i>−1</sub> = √<i>ᾱ</i><sub><i>t</i>−1</sub> <i>ẑ</i><sub>0</sub> + √(1−<i>ᾱ</i><sub><i>t</i>−1</sub>) (<i>ε̂</i><sub><i>t</i></sub> − <i>λ</i> <i>g</i><sub><i>t</i></sub>)</div>
+                <div class="content">
+                  <p>The model predicts the velocity <i>v̂</i><sub><i>t</i></sub>, which gives a clean estimate
+                    <i>ẑ</i><sub>0</sub> and a noise estimate <i>ε̂</i><sub><i>t</i></sub>. CGS is computed on
+                    <i>ẑ</i><sub>0</sub>, and its gradient shifts the noise term of each of the 50 DDIM steps.</p>
+                </div>
+              </div>
+              <div class="column">
+                <h4 class="title is-6">With flow matching</h4>
+                <div class="eq"><i>z</i><sub><i>t</i>+Δ<i>t</i></sub> = <i>z</i><sub><i>t</i></sub> + Δ<i>t</i> <i>v̂</i><sub><i>t</i></sub> − <i>λ</i> <i>g</i><sub><i>t</i></sub></div>
+                <div class="content">
+                  <p>Sampling runs from noise at <i>t</i>&nbsp;=&nbsp;0 to data at <i>t</i>&nbsp;=&nbsp;1. The clean estimate is
+                    <i>ẑ</i><sub>1</sub> = <i>z</i><sub><i>t</i></sub> + (1 − <i>t</i>) <i>v̂</i><sub><i>t</i></sub>.
+                    CGS is computed on it, and its gradient is applied after each Euler step.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Results ===== -->
+<section class="section" style="padding-top: 0;">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-3">Results</h2>
+
+        <h3 class="title is-4">Room Impulse Responses</h3>
+
+        <figure class="fig">
+          <div class="qual rir">
+            <div class="qrow head">
+              <div></div>
+              <span><b>Mixture 1</b> · source 1</span>
+              <span><b>Mixture 1</b> · source 2</span>
+              <span><b>Mixture 2</b> · source 1</span>
+              <span><b>Mixture 2</b> · source 2</span>
+            </div>
+            <div class="qrow">
+              <div class="rowname">FiNS<small>separate, then estimate</small></div>
+              <img src="img/rir_fins_1.webp" width="520" height="270" alt="FiNS, mixture 1, source 1">
+              <img src="img/rir_fins_2.webp" width="520" height="270" alt="FiNS, mixture 1, source 2">
+              <img src="img/rir_fins_3.webp" width="520" height="270" alt="FiNS, mixture 2, source 1">
+              <img src="img/rir_fins_4.webp" width="520" height="270" alt="FiNS, mixture 2, source 2">
+            </div>
+            <div class="qrow">
+              <div class="rowname">Rec-RIR<small>separate, then estimate</small></div>
+              <img src="img/rir_recrir_1.webp" width="520" height="270" alt="Rec-RIR, mixture 1, source 1">
+              <img src="img/rir_recrir_2.webp" width="520" height="270" alt="Rec-RIR, mixture 1, source 2">
+              <img src="img/rir_recrir_3.webp" width="520" height="270" alt="Rec-RIR, mixture 2, source 1">
+              <img src="img/rir_recrir_4.webp" width="520" height="270" alt="Rec-RIR, mixture 2, source 2">
+            </div>
+            <div class="qrow ours">
+              <div class="rowname">ASCEND<small>ours, joint</small></div>
+              <img src="img/rir_ascend_1.webp" width="520" height="270" alt="ASCEND, mixture 1, source 1">
+              <img src="img/rir_ascend_2.webp" width="520" height="270" alt="ASCEND, mixture 1, source 2">
+              <img src="img/rir_ascend_3.webp" width="520" height="270" alt="ASCEND, mixture 2, source 1">
+              <img src="img/rir_ascend_4.webp" width="520" height="270" alt="ASCEND, mixture 2, source 2">
+            </div>
+            <div class="qrow">
+              <div class="rowname">Ground truth<small>simulated</small></div>
+              <img src="img/rir_gt_1.webp" width="520" height="270" alt="Ground truth, mixture 1, source 1">
+              <img src="img/rir_gt_2.webp" width="520" height="270" alt="Ground truth, mixture 1, source 2">
+              <img src="img/rir_gt_3.webp" width="520" height="270" alt="Ground truth, mixture 2, source 1">
+              <img src="img/rir_gt_4.webp" width="520" height="270" alt="Ground truth, mixture 2, source 2">
+            </div>
+          </div>
+        </figure>
+
+        <h3 class="title is-4" style="margin-top: 3rem;">Dry Sources</h3>
+
+        <figure class="fig">
+          <div class="qual">
+            <div class="qrow head">
+              <div></div>
+              <span><b>Mixture 1</b> · source 1</span>
+              <span><b>Mixture 1</b> · source 2</span>
+              <span><b>Mixture 2</b> · source 1</span>
+              <span><b>Mixture 2</b> · source 2</span>
+            </div>
+            <div class="qrow">
+              <div class="rowname">TF-GridNet + STORM<small>separate, then dereverb</small></div>
+              <img src="img/spec_storm_1.webp" width="640" height="286" alt="TF-GridNet plus STORM, mixture 1, source 1: blurry pitch and missing speech">
+              <img src="img/spec_storm_2.webp" width="640" height="286" alt="TF-GridNet plus STORM, mixture 1, source 2: blurry pitch">
+              <img src="img/spec_storm_3.webp" width="640" height="286" alt="TF-GridNet plus STORM, mixture 2, source 1: reverberation left in">
+              <img src="img/spec_storm_4.webp" width="640" height="286" alt="TF-GridNet plus STORM, mixture 2, source 2: noisy background">
+            </div>
+            <div class="qrow ours">
+              <div class="rowname">ASCEND<small>ours, joint</small></div>
+              <img src="img/spec_ascend_1.webp" width="640" height="286" alt="ASCEND, mixture 1, source 1">
+              <img src="img/spec_ascend_2.webp" width="640" height="286" alt="ASCEND, mixture 1, source 2">
+              <img src="img/spec_ascend_3.webp" width="640" height="286" alt="ASCEND, mixture 2, source 1">
+              <img src="img/spec_ascend_4.webp" width="640" height="286" alt="ASCEND, mixture 2, source 2">
+            </div>
+            <div class="qrow">
+              <div class="rowname">Ground truth<small>dry recording</small></div>
+              <img src="img/spec_gt_1.webp" width="640" height="286" alt="Ground truth, mixture 1, source 1">
+              <img src="img/spec_gt_2.webp" width="640" height="286" alt="Ground truth, mixture 1, source 2">
+              <img src="img/spec_gt_3.webp" width="640" height="286" alt="Ground truth, mixture 2, source 1">
+              <img src="img/spec_gt_4.webp" width="640" height="286" alt="Ground truth, mixture 2, source 2">
+            </div>
+          </div>
+        </figure>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BibTeX ===== -->
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <div class="bib">
+      <button type="button" class="button is-small copy" id="copy-bib">Copy</button>
+<pre><code id="bib-text">@article{hao2026ascend,
+  title   = {Learning Acoustic Scene Decomposition},
+  author  = {Hao, Yiduo and Lan, Zitong and Zhao, Mingmin},
+  journal = {arXiv preprint arXiv:2612.17263},
+  year    = {2026}
+}</code></pre>
     </div>
   </div>
 </section>
@@ -75,5 +385,18 @@
   </div>
 </footer>
 
+<script>
+  document.getElementById('copy-bib').addEventListener('click', function () {
+    var btn = this;
+    var text = document.getElementById('bib-text').textContent;
+    var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); };
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(done);
+    } else {
+      var r = document.createRange(); r.selectNodeContents(document.getElementById('bib-text'));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); s.removeAllRanges(); done();
+    }
+  });
+</script>
 </body>
 </html>

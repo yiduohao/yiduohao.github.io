@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="Radical pre-trains automotive radar detectors on unlabeled radar and camera frames, improving car detection by 5.8% mAP over supervised training. CVPR 2024.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bootstrapping Autonomous Driving Radars with Self-Supervised Learning</title>
+  <meta property="og:title" content="Bootstrapping Autonomous Driving Radars with Self-Supervised Learning">
+  <meta property="og:description" content="Self-supervised pre-training for automotive radar from unlabeled radar and camera frames. CVPR 2024.">
+  <meta property="og:image" content="/radical/img/overview.webp">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css?family=Google+Sans:400,500,700|Noto+Sans:400,400i,700&display=swap">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans:400,500,700|Noto+Sans:400,400i,700&display=swap"></noscript>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/academicons.min.css">
+
+  <style>
+    body {
+      font-family: 'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    .publication-title,
+    .publication-authors,
+    .title,
+    .subtitle {
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    .publication-title { margin-bottom: 1.25rem !important; }
+
+    .publication-authors a { color: hsl(204, 86%, 53%) !important; }
+    .publication-authors a:hover { text-decoration: underline; }
+
+    .author-block { display: inline-block; margin: 0 0.3rem; }
+
+    /* keep all six authors on one line where the screen is wide enough */
+    @media screen and (min-width: 769px) {
+      .author-list { white-space: nowrap; font-size: clamp(0.8rem, 1.75vw, 1.12rem) !important; }
+      .author-list .author-block { margin: 0 0.1rem; }
+    }
+
+    .author-note { color: #6b6b6b; margin-top: 0.15rem; }
+
+    .publication-venue { color: #555; font-weight: 500; margin-top: 0.5rem; }
+
+    .link-block a { margin-top: 5px; margin-bottom: 5px; }
+
+    figure.fig { margin: 0; }
+    figure.fig > img { width: 100%; display: block; }
+
+    .fig-caption {
+      font-size: 0.95rem;
+      color: #6b6b6b;
+      margin-top: 0.9rem;
+      text-align: left;
+    }
+    .fig-caption b { color: #363636; }
+
+    .teaser-img { max-width: 100%; margin: 0 auto; }
+
+    /* ---------- method ---------- */
+    .eq {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 1.2rem;
+      color: #363636;
+      background: #f5f5f5;
+      border-radius: 4px;
+      padding: 0.7rem 1rem;
+      margin: 0.25rem 0 1rem;
+      overflow-x: auto;
+      white-space: nowrap;
+      text-align: center;
+    }
+    .eq.wide { max-width: 440px; margin: 0.25rem auto 1.25rem; }
+
+    /* ---------- tables ---------- */
+    .results-table { width: 100%; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+    .results-table th { font-weight: 500; font-size: 0.82rem; color: #6b6b6b !important; }
+    .results-table td.num, .results-table th.num { text-align: right !important; white-space: nowrap; }
+    .results-table tr.ours td { background: #f0f4fa; font-weight: 700; color: #363636; }
+
+    /* column labels under the heatmap figure, matching its four image widths */
+    .heat-labels { display: grid; grid-template-columns: 394fr 294fr 294fr 295fr; gap: 0; margin-top: 0.5rem; font-size: 0.85rem; color: #6b6b6b; line-height: 1.3; text-align: center; }
+
+    /* ---------- vertical rhythm: one gap between all sections ---------- */
+    :root { --gap: 4.5rem; --subgap: 3rem; }
+    .hero-body { padding: 3rem 1.5rem 0; }
+    .teaser .hero-body { padding-top: 2rem; }
+    .section { padding: var(--gap) 1.5rem 0; }
+    .footer { margin-top: var(--gap); }
+    @media screen and (max-width: 768px) { :root { --gap: 3.5rem; --subgap: 2.5rem; } }
+
+    /* ---------- footer (Bulma default is 3rem top, 6rem bottom) ---------- */
+    .footer { padding: 1.75rem 1.5rem; }
+    .footer .content p { font-size: 0.9rem; }
+    .footer .content p:not(:last-child) { margin-bottom: 0.25rem; }
+
+    /* ---------- bibtex ---------- */
+    .bib { position: relative; }
+    .bib pre { font-size: 0.85rem; padding: 1.25rem 1.5rem; }
+    .bib .copy { position: absolute; top: 0.6rem; right: 0.6rem; }
+
+    @media screen and (max-width: 768px) {
+      .publication-title { font-size: 2rem !important; }
+      .bib pre { padding-top: 3.2rem; font-size: 0.78rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== Title ===== -->
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">Bootstrapping Autonomous Driving Radars with Self-Supervised Learning</h1>
+
+          <div class="is-size-5 publication-authors author-list">
+            <span class="author-block"><a href="/">Yiduo Hao</a><sup>1*†</sup>,</span>
+            <span class="author-block">Sohrab Madani<sup>2†</sup>,</span>
+            <span class="author-block">Junfeng Guan<sup>3</sup>,</span>
+            <span class="author-block">Mohammed Alloulah<sup>4‡</sup>,</span>
+            <span class="author-block"><a href="https://saurabhg.web.illinois.edu/">Saurabh Gupta</a><sup>2</sup>,</span>
+            <span class="author-block"><a href="https://people.epfl.ch/haitham.alhassanieh/?lang=en">Haitham Hassanieh</a><sup>3</sup></span>
+          </div>
+
+          <div class="is-size-6 publication-authors" style="margin-top: 0.5rem;">
+            <span class="author-block"><sup>1</sup>University of Cambridge</span>
+            <span class="author-block"><sup>2</sup>UIUC</span>
+            <span class="author-block"><sup>3</sup>EPFL</span>
+            <span class="author-block"><sup>4</sup>RadarEye</span>
+          </div>
+          <div class="is-size-7 publication-authors author-note">
+            <span class="author-block"><sup>*</sup>Work done during internship at EPFL</span>
+            <span class="author-block"><sup>†</sup>Co-primary first authors</span>
+            <span class="author-block"><sup>‡</sup>Work done whilst at Nokia Bell Labs</span>
+          </div>
+
+          <div class="is-size-5 publication-authors publication-venue">
+            <span>CVPR 2024</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="/assets/pdf/24CVPR_Radical.pdf"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://arxiv.org/pdf/2312.04519"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="ai ai-arxiv"></i></span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://github.com/yiduohao/Radical"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fab fa-github"></i></span>
+                  <span>Code</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Teaser ===== -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <figure class="fig teaser-img">
+        <img src="img/overview.webp" width="2068" height="536" alt="Radical network: two augmented views of a radar heatmap pass through a shared radar encoder, are contrasted with each other, and their average is contrasted with the camera image embedding from a frozen vision encoder">
+      </figure>
+      <h2 class="subtitle has-text-centered" style="margin-top: 1.75rem;">
+        <b>Radical</b> pre-trains a radar car detector on unlabeled radar heatmaps and the camera images
+        recorded with them, then needs only radar at test time.
+      </h2>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Abstract ===== -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            The perception of autonomous vehicles using radars has attracted increased research interest due to its
+            ability to operate in fog and bad weather. However, training radar models is hindered by the cost and
+            difficulty of annotating large-scale radar data. To overcome this bottleneck, we propose a self-supervised
+            learning framework to leverage the large amount of unlabeled radar data to pre-train radar-only embeddings
+            for self-driving perception tasks. The proposed method combines radar-to-radar and radar-to-vision
+            contrastive losses to learn a general representation from unlabeled radar heatmaps paired with their
+            corresponding camera images. When used for downstream object detection, we demonstrate that the proposed
+            self-supervision framework can improve the accuracy of state-of-the-art supervised baselines by 5.8% in mAP.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Why hard ===== -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Why Is It Hard?</h2>
+        <figure class="fig">
+          <img src="img/heatmaps.webp" width="1965" height="683" alt="Two street scenes with their bird's eye view radar heatmaps, a zoom into the car area, and the annotated car boxes, which barely match the visible radar blobs">
+          <div class="heat-labels"><span>Scene</span><span>Radar heatmap</span><span>Zoomed in</span><span>Car annotations</span></div>
+        </figure>
+        <div class="columns has-text-left" style="margin-top: 1.25rem;">
+          <div class="column">
+            <h3 class="title is-5">Radar is hard to label.</h3>
+            <div class="content">
+              <p>Cars appear as blobs without sharp boundaries, and most of a car may not reflect back to the radar at
+                all. Only a small fraction of open radar data is labeled.</p>
+            </div>
+          </div>
+          <div class="column">
+            <h3 class="title is-5">Image methods do not transfer.</h3>
+            <div class="content">
+              <p>Self-supervised learning relies on augmentations designed for camera images. Radar heatmaps live in
+                polar coordinates, so many of those augmentations do not apply.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Method ===== -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-3">Method</h2>
+        <div class="eq wide">ℒ = <i>λ</i><sub>intra</sub> ℒ<sub>intra</sub> + ℒ<sub>cross</sub></div>
+        <div class="columns has-text-left">
+          <div class="column">
+            <h3 class="title is-5">Intra-Modal: Radar to Radar</h3>
+            <div class="content">
+              <p>Two augmented views of the same heatmap should have similar embeddings, and views of different
+                heatmaps should not. This teaches the encoder structure specific to radar, such as sparsity and
+                specularity.</p>
+            </div>
+          </div>
+          <div class="column">
+            <h3 class="title is-5">Cross-Modal: Radar to Vision</h3>
+            <div class="content">
+              <p>The average of the two radar embeddings is matched to the embedding of the paired camera image from a
+                frozen CLIP encoder. This passes visual knowledge of the road scene to the radar encoder.</p>
+            </div>
+          </div>
+        </div>
+
+        <figure class="fig" style="max-width: 768px; margin: 1.5rem auto 0;">
+          <img src="img/augment.webp" width="1969" height="738" alt="A street scene, its radar heatmap, a zoomed-in region, and the region after random phase, antenna dropout, rotation and center cropping">
+          <p class="fig-caption">
+            <b>Augmentations.</b> (a) Scene. (b) Radar heatmap. (c) Zoomed-in region. (d) Random phase. (e) Antenna
+            dropout. (f) Rotation. (g) Center cropping. Rotation and cropping are applied in polar coordinates.
+          </p>
+        </figure>
+        <div class="columns is-centered has-text-left" style="margin-top: 1.5rem;">
+          <div class="column is-four-fifths">
+            <h3 class="title is-5">Radar MIMO Mask</h3>
+            <div class="content">
+              <p>Our radar-specific augmentation works on the raw signals of the transmitter–receiver pairs before they
+                are combined into a heatmap. It randomly drops some antenna pairs, which mimics partial sensor failure,
+                and perturbs the phase of the rest, which mimics Doppler-induced phase noise.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Results ===== -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-3">Results</h2>
+        <div class="columns has-text-left">
+          <div class="column">
+            <h3 class="title is-5">Car Detection</h3>
+            <table class="table results-table">
+              <thead>
+                <tr><th>Method</th><th class="num">mAP ↑</th><th class="num">AP<sub>75</sub> ↑</th><th class="num">AP<sub>50</sub> ↑</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Radatron (supervised)</td><td class="num">56.5</td><td class="num">64.5</td><td class="num">88.9</td></tr>
+                <tr><td>Intra-modal only</td><td class="num">59.4</td><td class="num">66.8</td><td class="num">89.1</td></tr>
+                <tr><td>Cross-modal only</td><td class="num">59.7</td><td class="num">67.1</td><td class="num">89.3</td></tr>
+                <tr class="ours"><td>Radical</td><td class="num">62.3</td><td class="num">69.7</td><td class="num">89.6</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="column">
+            <h3 class="title is-5">mAP with Fewer Labels</h3>
+            <table class="table results-table">
+              <thead>
+                <tr><th>Labeled data used</th><th class="num">100%</th><th class="num">10%</th><th class="num">1%</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Radatron (supervised)</td><td class="num">56.5</td><td class="num">42.8</td><td class="num">27.9</td></tr>
+                <tr class="ours"><td>Radical</td><td class="num">62.3</td><td class="num">50.2</td><td class="num">39.1</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <figure class="fig" style="margin-top: 1.5rem;">
+          <img src="img/results.webp" width="2751" height="728" loading="lazy" alt="Seven test scenes with predicted car boxes from Radatron and Radical over radar heatmaps; Radical's boxes follow the ground truth more closely">
+          <p class="fig-caption">
+            <b>Test scenes.</b> Ground truth is green and predictions are red. Radical corrects many of the
+            orientations that the supervised baseline gets wrong.
+          </p>
+        </figure>
+
+        <figure class="fig" style="max-width: 768px; margin: var(--subgap) auto 0;">
+          <img src="img/fog.webp" width="1969" height="701" loading="lazy" alt="Four scenes in clear air and in fog, with Radical and Radatron boxes over the radar heatmaps captured in fog">
+          <p class="fig-caption">
+            <b>Controlled fog.</b> (a) Scene. (b) The same scene in fog. (c) Detections from radar captured in the fog.
+          </p>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BibTeX ===== -->
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <div class="bib">
+      <button type="button" class="button is-small copy" id="copy-bib">Copy</button>
+<pre><code id="bib-text">@inproceedings{hao2024bootstrapping,
+  title     = {Bootstrapping Autonomous Driving Radars with Self-Supervised Learning},
+  author    = {Hao, Yiduo and Madani, Sohrab and Guan, Junfeng and
+               Alloulah, Mohammed and Gupta, Saurabh and Hassanieh, Haitham},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and
+               Pattern Recognition (CVPR)},
+  pages     = {15012--15023},
+  year      = {2024}
+}</code></pre>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This website is licensed under a <a rel="license"
+                                                href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+          <p>
+            Website source code based on the <a
+              href="https://nerfies.github.io/">Nerfies</a> project page.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('copy-bib').addEventListener('click', function () {
+    var btn = this;
+    var text = document.getElementById('bib-text').textContent;
+    var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); };
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(done);
+    } else {
+      var r = document.createRange(); r.selectNodeContents(document.getElementById('bib-text'));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); s.removeAllRanges(); done();
+    }
+  });
+</script>
+</body>
+</html>

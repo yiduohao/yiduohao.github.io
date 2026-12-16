@@ -81,6 +81,19 @@
     .qual img { width: 100%; display: block; }
     .qual.rir img { border: 1px solid #e3e3e3; background: #fff; }
 
+    /* ---------- vertical rhythm: one gap between all sections ---------- */
+    :root { --gap: 4.5rem; --subgap: 3rem; }
+    .hero-body { padding: 3rem 1.5rem 0; }
+    .teaser .hero-body { padding-top: 2rem; }
+    .section { padding: var(--gap) 1.5rem 0; }
+    .footer { margin-top: var(--gap); }
+    @media screen and (max-width: 768px) { :root { --gap: 3.5rem; --subgap: 2.5rem; } }
+
+    /* ---------- footer (Bulma default is 3rem top, 6rem bottom) ---------- */
+    .footer { padding: 1.75rem 1.5rem; }
+    .footer .content p { font-size: 0.9rem; }
+    .footer .content p:not(:last-child) { margin-bottom: 0.25rem; }
+
     /* ---------- bibtex ---------- */
     .bib { position: relative; }
     .bib pre { font-size: 0.85rem; padding: 1.25rem 1.5rem; }
@@ -183,7 +196,7 @@
 </section>
 
 <!-- ===== Why hard ===== -->
-<section class="section" style="padding-top: 0;">
+<section class="section">
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
@@ -205,7 +218,7 @@
 </section>
 
 <!-- ===== Method ===== -->
-<section class="section" style="padding-top: 0;">
+<section class="section">
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column">
@@ -261,7 +274,7 @@
 </section>
 
 <!-- ===== Results ===== -->
-<section class="section" style="padding-top: 0;">
+<section class="section">
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column">
@@ -309,7 +322,7 @@
           </div>
         </figure>
 
-        <h3 class="title is-4" style="margin-top: 3rem;">Dry Sources</h3>
+        <h3 class="title is-4" style="margin-top: var(--subgap);">Dry Sources</h3>
 
         <figure class="fig">
           <div class="qual">
